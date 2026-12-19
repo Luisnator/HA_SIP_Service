@@ -22,6 +22,10 @@ export const sharedStyles = css`
     font-weight: 500;
     color: var(--primary-text-color);
   }
+  .card-header ha-button {
+    flex: none;
+    white-space: nowrap;
+  }
   .card-subtitle {
     margin: -4px 16px 12px;
     color: var(--secondary-text-color);
@@ -112,7 +116,7 @@ export const sharedStyles = css`
   /* Master-detail layout */
   .master-detail {
     display: grid;
-    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
     gap: 16px;
     align-items: start;
   }
