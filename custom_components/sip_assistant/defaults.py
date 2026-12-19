@@ -37,6 +37,7 @@ from .const import (
     CONF_RTP_PORT_END,
     CONF_RTP_PORT_START,
     CONF_SPEAK_FIRST,
+    CONF_SPEECH_EAGERNESS,
     CONF_START,
     CONF_VOICE,
     CONF_WEB_SEARCH,
@@ -52,7 +53,9 @@ from .const import (
     DEFAULT_REASONING_EFFORT,
     DEFAULT_RTP_PORT_END,
     DEFAULT_RTP_PORT_START,
+    DEFAULT_SPEECH_EAGERNESS,
     DEFAULT_VOICE,
+    RETIRED_LIVE_MODELS,
     SECTION_ASSISTANTS,
     SECTION_CALL,
     SECTION_COMMANDS,
@@ -108,6 +111,7 @@ def default_assistant(
         CONF_LIVE_MODEL: DEFAULT_LIVE_MODEL,
         CONF_BACKEND_MODEL: DEFAULT_BACKEND_MODEL,
         CONF_REASONING_EFFORT: DEFAULT_REASONING_EFFORT,
+        CONF_SPEECH_EAGERNESS: DEFAULT_SPEECH_EAGERNESS,
         CONF_REALTIME_MODEL: DEFAULT_REALTIME_MODEL,
     }
 
@@ -174,3 +178,14 @@ def migrate_v1_options(hass: HomeAssistant, entry: ConfigEntry) -> dict[str, Any
         SECTION_COMMANDS: commands,
         SECTION_ASSISTANTS: [assistant],
     }
+
+
+def migrate_retired_live_models(options: Mapping[str, Any]) -> dict[str, Any]:
+    """Move assistant profiles off GPT-Live models that OpenAI retires."""
+    assistants = [
+        {**item, CONF_LIVE_MODEL: DEFAULT_LIVE_MODEL}
+        if item.get(CONF_LIVE_MODEL) in RETIRED_LIVE_MODELS
+        else item
+        for item in options.get(SECTION_ASSISTANTS, [])
+    ]
+    return {**options, SECTION_ASSISTANTS: assistants}

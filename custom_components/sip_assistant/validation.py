@@ -62,6 +62,7 @@ from .const import (
     CONF_SIP_PORT,
     CONF_SIP_USER,
     CONF_SPEAK_FIRST,
+    CONF_SPEECH_EAGERNESS,
     CONF_START,
     CONF_TTS_ENGINE,
     CONF_VOICE,
@@ -71,6 +72,7 @@ from .const import (
     DEFAULT_PICKUP_DELAY,
     DEFAULT_REALTIME_MODEL,
     DEFAULT_REASONING_EFFORT,
+    DEFAULT_SPEECH_EAGERNESS,
     DEFAULT_VOICE,
     DOMAIN,
     LOGGER,
@@ -80,6 +82,7 @@ from .const import (
     REASONING_EFFORTS,
     SECTION_ASSISTANTS,
     SECTION_COMMANDS,
+    SPEECH_EAGERNESS_LEVELS,
     START_MENU,
     ActionType,
     Engine,
@@ -233,6 +236,9 @@ def validate_assistant(
     reasoning = _text(item, CONF_REASONING_EFFORT) or DEFAULT_REASONING_EFFORT
     if reasoning not in REASONING_EFFORTS:
         errors[CONF_REASONING_EFFORT] = "invalid_option"
+    eagerness = _text(item, CONF_SPEECH_EAGERNESS) or DEFAULT_SPEECH_EAGERNESS
+    if eagerness not in SPEECH_EAGERNESS_LEVELS:
+        errors[CONF_SPEECH_EAGERNESS] = "invalid_option"
     llm_api = item.get(CONF_LLM_HASS_API) or []
     if isinstance(llm_api, str):
         llm_api = [llm_api]
@@ -265,6 +271,7 @@ def validate_assistant(
         CONF_LIVE_MODEL: _text(item, CONF_LIVE_MODEL) or DEFAULT_LIVE_MODEL,
         CONF_BACKEND_MODEL: _text(item, CONF_BACKEND_MODEL) or DEFAULT_BACKEND_MODEL,
         CONF_REASONING_EFFORT: reasoning,
+        CONF_SPEECH_EAGERNESS: eagerness,
         CONF_REALTIME_MODEL: _text(item, CONF_REALTIME_MODEL) or DEFAULT_REALTIME_MODEL,
     }
 

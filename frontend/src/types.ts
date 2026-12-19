@@ -61,6 +61,7 @@ export interface Assistant {
   live_model: string;
   backend_model: string;
   reasoning_effort: string;
+  speech_eagerness: string;
   realtime_model: string;
 }
 
@@ -116,6 +117,7 @@ export interface PanelData {
     backend_models: string[];
     realtime_models: string[];
     reasoning_efforts: string[];
+    speech_eagerness_levels: string[];
     entities: Record<string, string | null>;
   };
 }

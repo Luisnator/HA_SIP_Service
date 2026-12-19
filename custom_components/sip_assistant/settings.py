@@ -49,6 +49,7 @@ from .const import (
     CONF_SIP_PORT,
     CONF_SIP_USER,
     CONF_SPEAK_FIRST,
+    CONF_SPEECH_EAGERNESS,
     CONF_START,
     CONF_TTS_ENGINE,
     CONF_VOICE,
@@ -67,6 +68,7 @@ from .const import (
     DEFAULT_RTP_PORT_START,
     DEFAULT_SIP_PORT,
     DEFAULT_SIP_USER,
+    DEFAULT_SPEECH_EAGERNESS,
     DEFAULT_VOICE,
     SECTION_ASSISTANTS,
     SECTION_CALL,
@@ -155,6 +157,7 @@ class AssistantProfile:
     live_model: str = DEFAULT_LIVE_MODEL
     backend_model: str = DEFAULT_BACKEND_MODEL
     reasoning_effort: str = DEFAULT_REASONING_EFFORT
+    speech_eagerness: str = DEFAULT_SPEECH_EAGERNESS
     realtime_model: str = DEFAULT_REALTIME_MODEL
 
     @classmethod
@@ -182,6 +185,7 @@ class AssistantProfile:
             live_model=data.get(CONF_LIVE_MODEL) or DEFAULT_LIVE_MODEL,
             backend_model=data.get(CONF_BACKEND_MODEL) or DEFAULT_BACKEND_MODEL,
             reasoning_effort=data.get(CONF_REASONING_EFFORT) or DEFAULT_REASONING_EFFORT,
+            speech_eagerness=data.get(CONF_SPEECH_EAGERNESS) or DEFAULT_SPEECH_EAGERNESS,
             realtime_model=data.get(CONF_REALTIME_MODEL) or DEFAULT_REALTIME_MODEL,
         )
 

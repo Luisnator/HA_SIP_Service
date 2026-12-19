@@ -10,8 +10,8 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
 from . import websocket
-from .const import CONFIG_VERSION, DOMAIN, LOGGER
-from .defaults import migrate_v1_options
+from .const import CONFIG_MINOR_VERSION, CONFIG_VERSION, DOMAIN, LOGGER
+from .defaults import migrate_retired_live_models, migrate_v1_options
 from .gateway import SipAssistantGateway
 from .panel import async_register_panel, async_unregister_panel
 from .settings import Settings
@@ -78,6 +78,13 @@ async def async_migrate_entry(hass: HomeAssistant, entry: SipAssistantConfigEntr
             entry, options=options, version=CONFIG_VERSION, minor_version=1
         )
         LOGGER.info("Migrated SIP Assistant entry %s to version %s", entry.title, CONFIG_VERSION)
+    if entry.version == CONFIG_VERSION and entry.minor_version < CONFIG_MINOR_VERSION:
+        hass.config_entries.async_update_entry(
+            entry,
+            options=migrate_retired_live_models(entry.options),
+            minor_version=CONFIG_MINOR_VERSION,
+        )
+        LOGGER.info("Moved SIP Assistant entry %s off retired GPT-Live models", entry.title)
     return True
 
 

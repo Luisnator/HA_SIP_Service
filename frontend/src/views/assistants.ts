@@ -277,6 +277,18 @@ export class SipAssistantsView extends LitElement {
               draft.engine === "live"
                 ? [
                     this._modelField("live_model", this.data.info.live_models),
+                    {
+                      name: "speech_eagerness",
+                      selector: {
+                        select: {
+                          mode: "dropdown",
+                          options: this.data.info.speech_eagerness_levels.map((level) => ({
+                            value: level,
+                            label: this.localize(`assistants.eagerness.${level}`),
+                          })),
+                        },
+                      },
+                    },
                     this._modelField("backend_model", this.data.info.backend_models),
                     {
                       name: "reasoning_effort",
@@ -399,6 +411,7 @@ export class SipAssistantsView extends LitElement {
       live_model: info.live_models[0],
       backend_model: info.backend_models[0],
       reasoning_effort: "low",
+      speech_eagerness: "medium",
       realtime_model: info.realtime_models[0],
     };
     this._errors = {};

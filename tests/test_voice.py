@@ -240,7 +240,8 @@ async def test_live_agent(
     assert openai_server["headers"]["Authorization"] == "Bearer sk-test"
     session = seen["start"]["session"]
     assert seen["start"]["type"] == "session.start"
-    assert session["model"] == "gpt-live-1"
+    assert session["model"] == "gpt-live-1.2"
+    assert "speech_eagerness" not in session  # the default is not sent
     assert session["audio"]["format"] == {"type": "audio/pcmu", "rate": 8000}
     assert session["audio"]["output"]["voice"] == "marin"
     assert session["input"][0]["role"] == "developer"
@@ -971,3 +972,32 @@ async def test_tool_bridge_skips_unusable_llm_apis(
     names = {spec["name"] for spec in bridge.specs()}
     assert "llm__GetDateTime" in names  # the Assist ("Device control") tools
     assert "admin_api, gone" in caplog.text
+
+
+async def test_live_speech_eagerness(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    sip_port: int,
+    openai_server: dict[str, Any],
+) -> None:
+    """A changed speech eagerness is sent when the GPT-Live session starts."""
+    seen: dict[str, Any] = {}
+
+    async def script(ws: web.WebSocketResponse) -> None:
+        seen["start"] = await next_event(ws)
+        await ws.send_json({"type": "session.started", "session": {"id": "live_7"}})
+        seen["events"] = await _live_until_close(ws)
+
+    openai_server["script"] = script
+    with patch(LIVE_URL, f"{openai_server['base']}/v1/live/sessions"):
+        await _setup_assistant(hass, mock_config_entry, "live", speech_eagerness="low")
+        async with FakePhone(sip_port) as phone:
+            await phone.call()
+            await wait_for(lambda: "start" in seen)
+            await asyncio.sleep(0.3)
+            await phone.hang_up()
+        await asyncio.wait_for(openai_server["done"].wait(), 5)
+
+    session = seen["start"]["session"]
+    assert session["model"] == "gpt-live-1.2"
+    assert session["speech_eagerness"] == "low"
