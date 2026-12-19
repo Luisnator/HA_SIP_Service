@@ -27,7 +27,9 @@ from custom_components.sip_assistant.const import (
     SECTION_CALL,
     SECTION_COMMANDS,
     SECTION_NETWORK,
+    Engine,
 )
+from custom_components.sip_assistant.defaults import default_options
 
 from .conftest import free_udp_port
 from .helpers import AdminOnlyAPI, assistant, command, setup, update_options
@@ -99,7 +101,7 @@ async def test_serialize_fills_new_defaults(
 ) -> None:
     """Profiles and call settings stored by older versions get the new defaults."""
     legacy = assistant("0")
-    for key in ("speak_first", "opening_line", "finish_after_hangup"):
+    for key in ("speak_first", "opening_line", "finish_after_hangup", "speech_eagerness"):
         legacy.pop(key)
     options = {**mock_config_entry.options, SECTION_ASSISTANTS: [legacy]}
     options[SECTION_CALL] = {
@@ -113,6 +115,7 @@ async def test_serialize_fills_new_defaults(
     assert profile["speak_first"] is True
     assert profile["opening_line"] == ""
     assert profile["finish_after_hangup"] is True
+    assert profile["speech_eagerness"] == "medium"
     assert response["result"]["config"]["call"]["pickup_delay"] == 300
     settings = mock_config_entry.runtime_data.settings
     assert settings.pickup_delay == 300
@@ -252,11 +255,13 @@ async def test_save_assistant_and_start(
             "fast_interrupt": False,
             "reasoning_effort": "bogus",
             "opening_line": "Hej {{ caller",
+            "speech_eagerness": "turbo",
         },
     )
     assert result["errors"] == {
         "reasoning_effort": "invalid_option",
         "opening_line": "invalid_template",
+        "speech_eagerness": "invalid_option",
     }
     result = await call(
         type="sip_assistant/save_item",
@@ -379,7 +384,12 @@ async def test_migrate_v1(hass: HomeAssistant, sip_port: int) -> None:
         data={CONF_SIP_PORT: sip_port, CONF_SIP_USER: "homeassistant", CONF_API_KEY: "sk-x"},
         options={
             SECTION_CALL: {"start_mode": "assistant", "assistant_code": "9", "greeting": "Hallo"},
-            "assistant": {"engine": "realtime", "voice": "cedar", "llm_hass_api": []},
+            "assistant": {
+                "engine": "realtime",
+                "voice": "cedar",
+                "llm_hass_api": [],
+                "live_model": "gpt-live-1",
+            },
             SECTION_NETWORK: {"rtp_port_start": 43000, "rtp_port_end": 43100},
         },
         subentries_data=[
@@ -395,16 +405,41 @@ async def test_migrate_v1(hass: HomeAssistant, sip_port: int) -> None:
     await setup(hass, entry)
 
     assert entry.version == 2
+    assert entry.minor_version == 2
     assert not entry.subentries
     (profile,) = entry.options[SECTION_ASSISTANTS]
     assert profile["code"] == "9"
     assert profile["engine"] == "realtime"
     assert profile["voice"] == "cedar"
+    assert profile["live_model"] == "gpt-live-1.2"
     assert profile["home_control"] is False
     assert entry.options[SECTION_CALL] == {"greeting": "Hallo", "start": profile["id"]}
     (migrated,) = entry.options[SECTION_COMMANDS]
     assert migrated["name"] == "Garage"
     assert entry.runtime_data.settings.start_assistant.code == "9"
+
+
+async def test_migrate_retired_live_model(hass: HomeAssistant, sip_port: int) -> None:
+    """Profiles on the deprecated gpt-live-1 move to the current GPT-Live model."""
+    retired = assistant("0", live_model="gpt-live-1")
+    chosen = assistant("1", live_model="gpt-live-1.1")
+    options = default_options(hass, Engine.LIVE)
+    options[SECTION_ASSISTANTS] = [retired, chosen]
+    options[SECTION_NETWORK] |= {"rtp_port_start": 43000, "rtp_port_end": 43100}
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="SIP Assistant",
+        version=2,
+        minor_version=1,
+        data={CONF_SIP_PORT: sip_port, CONF_SIP_USER: "homeassistant"},
+        options=options,
+    )
+    entry.add_to_hass(hass)
+    await setup(hass, entry)
+
+    assert entry.minor_version == 2
+    models = {item["code"]: item["live_model"] for item in entry.options[SECTION_ASSISTANTS]}
+    assert models == {"0": "gpt-live-1.2", "1": "gpt-live-1.1"}
 
 
 async def test_profiles_in_menu(hass: HomeAssistant, mock_config_entry: MockConfigEntry) -> None:

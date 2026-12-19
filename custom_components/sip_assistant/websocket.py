@@ -22,8 +22,10 @@ from .const import (
     CONF_SIP_PORT,
     CONF_SIP_USER,
     CONF_SPEAK_FIRST,
+    CONF_SPEECH_EAGERNESS,
     CONF_START,
     DEFAULT_PICKUP_DELAY,
+    DEFAULT_SPEECH_EAGERNESS,
     DOMAIN,
     LIVE_MODELS,
     REALTIME_MODELS,
@@ -33,6 +35,7 @@ from .const import (
     SECTION_CALL,
     SECTION_COMMANDS,
     SECTION_NETWORK,
+    SPEECH_EAGERNESS_LEVELS,
     START_MENU,
 )
 from .settings import ENTITY_SERVICES, Settings
@@ -62,6 +65,7 @@ _ASSISTANT_DEFAULTS = {
     CONF_SPEAK_FIRST: True,
     CONF_OPENING_LINE: "",
     CONF_FINISH_AFTER_HANGUP: True,
+    CONF_SPEECH_EAGERNESS: DEFAULT_SPEECH_EAGERNESS,
 }
 
 
@@ -125,6 +129,7 @@ async def _serialize(hass: HomeAssistant, entry: ConfigEntry) -> dict[str, Any]:
             "backend_models": BACKEND_MODELS,
             "realtime_models": REALTIME_MODELS,
             "reasoning_efforts": REASONING_EFFORTS,
+            "speech_eagerness_levels": SPEECH_EAGERNESS_LEVELS,
             "entities": {
                 key: registry.async_get_entity_id(platform, DOMAIN, f"{entry.entry_id}_{key}")
                 for key, platform in _ENTITIES.items()

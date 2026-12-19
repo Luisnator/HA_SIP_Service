@@ -115,7 +115,9 @@ different purposes, for example:
 Per profile you choose:
 
 - **Model**: *GPT-Live* (full-duplex voice model that hands tool use to a fast backend
-  model) or the *Realtime API* (one speech-to-speech model that uses the tools itself)
+  model; GPT-Live 1.2 by default) or the *Realtime API* (one speech-to-speech model that
+  uses the tools itself). Profiles still on the deprecated `gpt-live-1` are moved to
+  GPT-Live 1.2 automatically.
 - **Voice** and **instructions** (templates with `caller` and `caller_name` are supported)
 - **Control devices** through the selected Home Assistant APIs: *Device control* (called
   *Assist* before Home Assistant 2026.11) only sees entities exposed to Assist. APIs that
@@ -135,6 +137,9 @@ Per profile you choose:
 - **Finish requests after hanging up** (on by default): if the caller hangs up right after
   asking for something ("add milk to the shopping list"), the assistant stays connected for
   up to 15 seconds to carry it out.
+- **Speech eagerness** (GPT-Live, advanced settings): how readily the assistant answers
+  when the caller pauses. *Low* gives callers more time, e.g. for reading out numbers;
+  *high* suits short yes/no answers. *Medium* is OpenAI's default.
 
 What the caller says while the assistant is connecting (up to five seconds) is buffered
 and sent once the session is ready. The call flow setting *Ignore handset noise* (300 ms by

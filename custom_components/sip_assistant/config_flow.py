@@ -31,6 +31,7 @@ from .const import (
     CONF_SIP_PASSWORD,
     CONF_SIP_PORT,
     CONF_SIP_USER,
+    CONFIG_MINOR_VERSION,
     CONFIG_VERSION,
     DEFAULT_ENGINE,
     DEFAULT_NAME,
@@ -53,7 +54,7 @@ class SipAssistantConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle the initial setup."""
 
     VERSION = CONFIG_VERSION
-    MINOR_VERSION = 1
+    MINOR_VERSION = CONFIG_MINOR_VERSION
 
     def __init__(self) -> None:
         """Initialize the flow."""

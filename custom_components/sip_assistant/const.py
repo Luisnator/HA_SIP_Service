@@ -13,6 +13,8 @@ DEFAULT_NAME: Final = "SIP Assistant"
 
 # Config entry layout version (2: commands and assistant profiles in options)
 CONFIG_VERSION: Final = 2
+# Minor version 2: profiles on the retired gpt-live-1 moved to the current model
+CONFIG_MINOR_VERSION: Final = 2
 
 # Config entry data (connection settings)
 CONF_SIP_PORT: Final = "sip_port"
@@ -53,6 +55,7 @@ CONF_FAST_INTERRUPT: Final = "fast_interrupt"
 CONF_SPEAK_FIRST: Final = "speak_first"
 CONF_OPENING_LINE: Final = "opening_line"
 CONF_FINISH_AFTER_HANGUP: Final = "finish_after_hangup"
+CONF_SPEECH_EAGERNESS: Final = "speech_eagerness"  # GPT-Live: how readily it replies in a pause
 
 # Network options
 CONF_ALLOWED_NETWORKS: Final = "allowed_networks"
@@ -129,7 +132,10 @@ DEFAULT_PICKUP_DELAY: Final = 300  # milliseconds
 MAX_PICKUP_DELAY: Final = 2000
 DEFAULT_ENGINE: Final = Engine.LIVE
 DEFAULT_VOICE: Final = "marin"
-DEFAULT_LIVE_MODEL: Final = "gpt-live-1"
+DEFAULT_LIVE_MODEL: Final = "gpt-live-1.2"
+# Deprecated by OpenAI, shuts down on 2027-06-01
+RETIRED_LIVE_MODELS: Final = ("gpt-live-1",)
+DEFAULT_SPEECH_EAGERNESS: Final = "medium"
 DEFAULT_BACKEND_MODEL: Final = "gpt-6-luna"
 DEFAULT_REASONING_EFFORT: Final = "low"
 DEFAULT_REALTIME_MODEL: Final = "gpt-realtime-2.1"
@@ -140,7 +146,8 @@ DEFAULT_RTP_PORT_START: Final = 10000
 DEFAULT_RTP_PORT_END: Final = 10100
 DEFAULT_MAX_CALLS: Final = 2
 
-LIVE_MODELS: Final = ["gpt-live-1"]
+LIVE_MODELS: Final = ["gpt-live-1.2", "gpt-live-1.1"]
+SPEECH_EAGERNESS_LEVELS: Final = ["low", "medium", "high"]
 BACKEND_MODELS: Final = ["gpt-6-luna", "gpt-6-sol", "gpt-5.6-luna"]
 REALTIME_MODELS: Final = ["gpt-realtime-2.1", "gpt-realtime-2", "gpt-realtime-mini"]
 REASONING_EFFORTS: Final = ["none", "minimal", "low", "medium", "high"]

@@ -152,6 +152,11 @@ const en: Dict = {
     risky_text: "Web pages can contain hidden instructions (prompt injection) that trick the assistant into actions in your home. Only combine both if you accept this risk.",
     no_api_key: "Without an OpenAI API key this assistant cannot be reached.",
     effort: { none: "None", minimal: "Minimal", low: "Low", medium: "Medium", high: "High" },
+    eagerness: {
+      low: "Low – lets callers finish",
+      medium: "Medium (default)",
+      high: "High – answers sooner",
+    },
     fields: {
       name: "Name",
       code: "Keypad code",
@@ -162,6 +167,7 @@ const en: Dict = {
       live_model: "GPT-Live model",
       backend_model: "Backend model (GPT-Live tools, web search)",
       reasoning_effort: "Backend reasoning effort",
+      speech_eagerness: "Speech eagerness",
       realtime_model: "Realtime model",
     },
     helpers: {
@@ -170,6 +176,7 @@ const en: Dict = {
       prompt: "Personality and behaviour. Empty: default instructions. Templates are supported.",
       opening_line: "What the assistant says first, in any language. Empty: it greets in its own words in the language of its instructions. Templates are supported.",
       reasoning_effort: "Lower values answer faster.",
+      speech_eagerness: "How readily GPT-Live answers when the caller pauses. Low gives more time, e.g. for reading out numbers; high suits short yes/no answers. GPT-Live 1.2.",
     },
   },
   call: {
@@ -385,6 +392,11 @@ const de: Dict = {
     risky_text: "Webseiten können versteckte Anweisungen enthalten (Prompt Injection), die den Assistenten zu Aktionen in deinem Zuhause verleiten. Kombiniere beides nur, wenn du das Risiko bewusst eingehst.",
     no_api_key: "Ohne OpenAI-API-Key ist dieser Assistent nicht erreichbar.",
     effort: { none: "Keiner", minimal: "Minimal", low: "Niedrig", medium: "Mittel", high: "Hoch" },
+    eagerness: {
+      low: "Niedrig – lässt Anrufer ausreden",
+      medium: "Mittel (Standard)",
+      high: "Hoch – antwortet schneller",
+    },
     fields: {
       name: "Name",
       code: "Tastencode",
@@ -395,6 +407,7 @@ const de: Dict = {
       live_model: "GPT-Live-Modell",
       backend_model: "Backend-Modell (GPT-Live-Werkzeuge, Websuche)",
       reasoning_effort: "Denkaufwand des Backends",
+      speech_eagerness: "Antwortbereitschaft",
       realtime_model: "Realtime-Modell",
     },
     helpers: {
@@ -403,6 +416,7 @@ const de: Dict = {
       prompt: "Persönlichkeit und Verhalten. Leer: Standardanweisungen. Templates werden unterstützt.",
       opening_line: "Was der Assistent zuerst sagt, in beliebiger Sprache. Leer: Er begrüßt mit eigenen Worten in der Sprache seiner Anweisungen. Templates werden unterstützt.",
       reasoning_effort: "Niedrigere Werte antworten schneller.",
+      speech_eagerness: "Wie schnell GPT-Live antwortet, wenn der Anrufer eine Pause macht. Niedrig lässt mehr Zeit, z. B. beim Diktieren von Nummern; hoch passt zu kurzen Ja/Nein-Antworten. GPT-Live 1.2.",
     },
   },
   call: {

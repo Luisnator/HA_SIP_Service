@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 from typing import Any
 
-from ..const import LOGGER, OPENAI_LIVE_URL
+from ..const import DEFAULT_SPEECH_EAGERNESS, LOGGER, OPENAI_LIVE_URL
 from .agent import AgentContext, VoiceAgent
 
 # Audio buffered beyond this when the caller speaks is treated as stale and
@@ -61,6 +61,9 @@ class LiveAgent(VoiceAgent):
             },
             "delegation": {"type": "responses", "responses": responses},
         }
+        # Only sent when changed, so models without the setting keep working.
+        if profile.speech_eagerness != DEFAULT_SPEECH_EAGERNESS:
+            session["speech_eagerness"] = profile.speech_eagerness
         if opening := self._opening:
             session["input"] = [
                 {
